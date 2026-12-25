@@ -2,9 +2,9 @@
 window.SITE = {
   whatsapp: '', // بالكود الدولي من غير +، زي 2010XXXXXXXX
   prices: {     // زي '000 جنيه'
-    foodOne: '', foodPack: '',
-    shopOne: '', shopPack: '',
-    flatOne: '', flatPack: '',
+    foodOne: '400 جنيه', foodPack: '1,100 جنيه',
+    shopOne: '400 جنيه', shopPack: '1,100 جنيه',
+    flatOne: '300 جنيه', flatPack: '1,250 جنيه',
   },
   ramadan: '2027-02-08', // متوقع، من docs/OFFER.md
 };

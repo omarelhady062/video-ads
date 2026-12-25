@@ -253,7 +253,7 @@ function frame() {
   if (near(pileBox, vh)) { const p = ph(y, pileBox.top - vh * .35, pileBox.top + pileBox.h - vh * 1.02); piles.forEach((im, i) => { const [, , , rot, at] = PILE[i], k = ph(p, at, at + .6), e = k < .8 ? (k / .8) ** 2 : 1 - .06 * Math.sin((k - .8) / .2 * Math.PI); im.style.transform = `translateY(${-(1 - e) * vh * 1.1}px) rotate(${rot + (1 - e) * 220}deg)`; }); }
   requestAnimationFrame(frame);
 }
-$('.go-motion').addEventListener('click', () => { try { sessionStorage.motion = '1'; location.reload(); } catch { location.search = '?motion=1'; } });
+$('.go-motion').addEventListener('click', () => { try { localStorage.motion = '1'; location.reload(); } catch { location.search = '?motion=1'; } });
 if (motion) { measure(); new ResizeObserver(measure).observe(document.body); addEventListener('load', measure); document.fonts.ready.then(measure); requestAnimationFrame(frame); }
 else { lamps().forEach((l) => l.classList.add('on')); $('.ads').classList.add('on'); piles.forEach((im, i) => { im.style.transform = `rotate(${PILE[i][3]}deg)`; }); }
 

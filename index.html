@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="style.css">
 <script>
 // جهاز قافل الحركات: الصفحة تفتح ثابتة، وفيها زرار يشغّل الحركة لو صاحبها عايز
-{ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, ask = (() => { try { return sessionStorage.motion; } catch { return ''; } })() || new URLSearchParams(location.search).get('motion');
+{ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, ask = (() => { try { return localStorage.motion; } catch { return ''; } })() || new URLSearchParams(location.search).get('motion');
   document.documentElement.classList.add(...(!calm || ask === '1' ? ['motion'] : ['calm'])); }
 </script>
 <script src="config.js" defer></script>
@@ -37,7 +37,7 @@
   <a class="wa small" data-text="السلام عليكم، شفت شغلك وعايز فيديو إعلان." data-label="واتساب"></a>
 </header>
 
-<button type="button" class="go-motion">شغّل الحركة</button>
+<button type="button" class="go-motion">الحركة مقفولة من جهازك. <b>شغّلها هنا</b></button>
 
 <main id="top">
 
