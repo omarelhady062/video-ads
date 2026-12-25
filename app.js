@@ -252,6 +252,5 @@ function frame() {
   prog.style.transform = `scaleX(${ph(y, 0, document.documentElement.scrollHeight - vh)})`;
   requestAnimationFrame(frame);
 }
-$('.go-motion').addEventListener('click', () => { try { localStorage.motion = '1'; location.reload(); } catch { location.search = '?motion=1'; } });
 if (motion) { measure(); new ResizeObserver(measure).observe(document.body); addEventListener('load', measure); document.fonts.ready.then(measure); requestAnimationFrame(frame); }
 else { lamps().forEach((l) => l.classList.add('on')); $('.ads').classList.add('on'); }

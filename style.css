@@ -326,7 +326,6 @@ html:not(.motion) .w-shoe,html:not(.motion) .j-tag,html:not(.motion) .j-main{dis
 .wa{display:inline-grid;place-items:center;min-height:56px;padding:8px 28px;border-radius:99px;background:var(--v);color:#fff;font-weight:700;text-align:center;text-decoration:none;transition:background .15s}
 .wa:hover{background:#7436ea}.wa.small{min-height:44px;padding:4px 20px;font-size:16px}.wa.huge{min-height:72px;padding:10px 40px;font-size:clamp(20px,1.8vw,26px)}
 .wa.empty,.blank{background:none;color:var(--lilac);border:2px dashed var(--v2)}
-.go-motion{display:none;border:0}.calm .go-motion{display:block;position:fixed;z-index:21;left:50%;bottom:18px;translate:-50% 0;width:max-content;max-width:calc(100vw - 32px);min-height:56px;padding:12px 26px;border-radius:99px;background:var(--paper2);color:var(--bg);box-shadow:0 12px 34px #000a}.go-motion b{color:#6426d8;text-decoration:underline;text-underline-offset:5px}
 
 .streaks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .streaks i{position:absolute;top:var(--y);left:0;width:var(--w);height:8px;border-radius:9px;background:linear-gradient(90deg,#8b4dff,#8b4dff00);opacity:.34;transform:translateX(calc(100vw - var(--w)*.4))}
