@@ -1,4 +1,5 @@
-const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// كل الصفحات بتستخدم الملف ده: المشهد اللي مش في الصفحة بيرجع عنصر فاضي، فمش محتاجين شرط قدام كل سطر
+const $ = (s, r = document) => r.querySelector(s) ?? document.createElement('i'), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const motion = document.documentElement.classList.contains('motion'), S = window.SITE;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ph = (p, a, b) => clamp((p - a) / (b - a));           // جزء من المشهد
@@ -9,10 +10,11 @@ const only = (els, i) => els.forEach((e, j) => e.classList.toggle('on', i === j)
 /* الرقم والأسعار */
 const phoneOk = /^201\d{9}$/.test(S.whatsapp);
 $$('.wa').forEach((a) => {
-  a.textContent = phoneOk ? a.dataset.label : a.classList.contains('small') ? 'الرقم هنا' : 'رقم الواتساب هنا';
+  a.textContent = phoneOk ? a.dataset.label : a.classList.contains('small') ? 'واتساب' : 'رقم الواتساب يُضاف هنا';
   if (phoneOk) a.href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(a.dataset.text)}`; else a.classList.add('empty');
 });
-$$('[data-price]').forEach((d) => { d.textContent = S.prices[d.dataset.price] || 'السعر هنا'; d.classList.toggle('blank', !S.prices[d.dataset.price]); });
+$$('[data-price]').forEach((d) => { d.textContent = S.prices[d.dataset.price] || 'السعر يُضاف هنا'; d.classList.toggle('blank', !S.prices[d.dataset.price]); });
+$('.ways').innerHTML = [S.email && `<li><a href="mailto:${S.email}">${S.email}</a></li>`, S.instagram && `<li><a href="https://instagram.com/${S.instagram}" dir="ltr">@${S.instagram}</a></li>`].filter(Boolean).join('');
 const days = Math.ceil((new Date(S.ramadan + 'T00:00') - Date.now()) / 864e5);
 if (days > 0) { $('.count b').textContent = days; $('.count').hidden = false; }
 
@@ -55,11 +57,9 @@ let W = innerWidth; addEventListener('resize', () => { if (innerWidth !== W) { W
 
 /* الحيطة. عينة جديدة = اسم صورة جديد هنا. null = مكان فاضي لمحل العميل */
 const WALL = [['s-b1', 's-r2', 's-s3', 's-y1', null, 's-b3', 's-r4', 's-y5', 's-maquette', 's-c2', 's-m2'], ['s-s1', 's-y4', 's-b2', null, 's-r1', 's-s5', 's-y3', 's-b4', 's-day', 's-bill', 's-c4', 's-j3', 's-m4']];
-$$('.row').forEach((r, i) => { const one = WALL[i].map((n) => n ? `<img loading="lazy" decoding="async" src="i/${n}.webp" alt="">` : '<a class="slot" href="#prices">مكان محلك هنا</a>').join(''); r.innerHTML = motion ? one + one : one; });
+$$('.row').forEach((r, i) => { const one = WALL[i].map((n) => n ? `<img loading="lazy" decoding="async" src="i/${n}.webp" alt="">` : '<a class="slot" href="#contact">مكان إعلانك</a>').join(''); r.innerHTML = motion ? one + one : one; });
 
 $('.wave').innerHTML = Array.from({length: 34}, (_, i) => `<i style="--h:${22 + 78 * Math.abs(Math.sin(i * .55) * Math.cos(i * .21))};--d:${(rnd(i) * 2).toFixed(2)}"></i>`).join('');
-const PILE = [['burger', 50, 34, 0, 0], ['bak-a', 25, 17, -12, .1], ['nest', 76, 17, 10, .16], ['burger-b', 9, 24, -8, .22], ['pile', 92, 21, 6, .28], ['bak-b', 66, 13, 24, .36]];
-$('.pile').innerHTML = PILE.map(([n, x, w]) => `<img loading="lazy" src="i/${n}.webp" alt="" style="--x:${x}%;--w:${w}%">`).join('');
 
 /* الفيديوهات: لوب صامت وهو قدامك، والكامل بالصوت لما تدوس */
 const loops = new IntersectionObserver((es) => es.forEach(({target: v, isIntersecting: on}) => {
@@ -189,7 +189,7 @@ const scenes = {
     only(el.hS, p < .22 ? 0 : p < .44 ? 1 : p < .62 ? 2 : 3);
   },
 };
-if (!motion) { nu.sg[0].style.opacity = 1; nu.latte.style.display = 'none'; nu.line.style.strokeDashoffset = 0; }
+if (!motion) { nu.sg.slice(0, 1).forEach((g) => { g.style.opacity = 1; }); nu.latte.style.display = 'none'; nu.line.style.strokeDashoffset = 0; }
 if (!motion) { el.plate.textContent = '420\nجنيه'; el.hours.textContent = 24; el.sw.forEach((im, i) => { const a = (i * 45 - 90) * Math.PI / 180; im.style.transform = `translate(${Math.cos(a) * 158}%,${Math.sin(a) * 200}%)`; }); }
 
 /* اللمس: السحبة الواحدة، صغيرة أو كبيرة، خطوة واحدة. المشهد شاشة واحدة، والـ snap في style.css بيوقف أي سكرول سريع عنده */
@@ -200,7 +200,7 @@ const steppers = [];
 const goTo = (top) => scrollTo({top, behavior: 'smooth'});
 function stepper(e) {
   const name = e.dataset.scene, stops = STOPS[name], pin = $('.pin', e), run = scenes[name], o = {e, i: 0, p: 0};
-  pin.insertAdjacentHTML('beforeend', `<div class="stepper"><span aria-hidden="true">${stops.map(() => '<i></i>').join('')}</span><button type="button">عدّي</button></div>`);
+  pin.insertAdjacentHTML('beforeend', `<div class="stepper"><span aria-hidden="true">${stops.map(() => '<i></i>').join('')}</span><button type="button">تخطّي</button></div>`);
   const pips = $$('.stepper i', pin); let raf, since = 0;
   const top = () => e.getBoundingClientRect().top + scrollY;
   const leave = (d) => {
@@ -230,15 +230,14 @@ function stepper(e) {
 if (stepping) { document.documentElement.classList.add('steps-on'); $$('.scene').forEach((e) => steppers.push(stepper(e))); }
 
 /* محرّك واحد للسكرول: transform بس، واللي قدامك بس */
-let list = [], pars = [], rows = [], pileBox, rentBox;
+let list = [], pars = [], rows = [], rentBox;
 const box = (e) => { const r = e.getBoundingClientRect(); return {top: r.top + scrollY, h: e.offsetHeight}; };
 function measure() {
   list = stepping ? [] : $$('.scene').map((e) => ({...box(e), pin: $('.pin', e).offsetHeight, run: scenes[e.dataset.scene], p: list.find((o) => o.e === e)?.p ?? null, e}));
   pars = $$('[data-par]').map((e) => { e.style.transform = ''; return {...box(e), e, k: +e.dataset.par, s: +e.dataset.spin || 0}; });
-  rows = $$('.row').map((e) => ({...box(e.parentElement), e, d: +e.dataset.dir})); pileBox = box($('.end')); rentBox = box($('.c-rent'));
+  rows = $$('.row').map((e) => ({...box(e.parentElement), e, d: +e.dataset.dir})); rentBox = box($('.c-rent'));
 }
-const piles = $$('.pile img');
-let y = scrollY;
+let y = scrollY; const prog = $('.prog');
 const near = (o, vh) => o.top < y + vh * 1.2 && o.top + o.h > y - vh * .2;
 function frame() {
   const vh = innerHeight; y = scrollY;
@@ -250,14 +249,9 @@ function frame() {
   for (const o of pars) if (near(o, vh)) { const d = (y + vh / 2 - o.top - o.h / 2); o.e.style.transform = `translateY(${d * o.k * -1}px) rotate(${o.s * d / vh}deg)`; }
   for (const o of rows) if (near(o, vh)) { const half = o.e.scrollWidth / 2; o.e.style.transform = `translateX(${(o.d > 0 ? 0 : half * .55) + o.d * half * .55 * ph(y, o.top - vh, o.top + o.h)}px)`; }
   if (near(rentBox, vh)) { const p = ph(y, rentBox.top - vh * .7, rentBox.top + rentBox.h * .45); lamps().forEach((l) => l.classList.toggle('on', +l.dataset.r < p)); }
-  if (near(pileBox, vh)) { const p = ph(y, pileBox.top - vh * .35, pileBox.top + pileBox.h - vh * 1.02); piles.forEach((im, i) => { const [, , , rot, at] = PILE[i], k = ph(p, at, at + .6), e = k < .8 ? (k / .8) ** 2 : 1 - .06 * Math.sin((k - .8) / .2 * Math.PI); im.style.transform = `translateY(${-(1 - e) * vh * 1.1}px) rotate(${rot + (1 - e) * 220}deg)`; }); }
+  prog.style.transform = `scaleX(${ph(y, 0, document.documentElement.scrollHeight - vh)})`;
   requestAnimationFrame(frame);
 }
 $('.go-motion').addEventListener('click', () => { try { localStorage.motion = '1'; location.reload(); } catch { location.search = '?motion=1'; } });
 if (motion) { measure(); new ResizeObserver(measure).observe(document.body); addEventListener('load', measure); document.fonts.ready.then(measure); requestAnimationFrame(frame); }
-else { lamps().forEach((l) => l.classList.add('on')); $('.ads').classList.add('on'); piles.forEach((im, i) => { im.style.transform = `rotate(${PILE[i][3]}deg)`; }); }
-
-/* مكانك في الصفحة */
-const links = $$('.nav nav a');
-const here = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.toggleAttribute('aria-current', a.hash === '#' + e.target.id)); }), {rootMargin: '-50% 0px'});
-$$('section[id]').forEach((s) => here.observe(s));
+else { lamps().forEach((l) => l.classList.add('on')); $('.ads').classList.add('on'); }
