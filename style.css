@@ -321,20 +321,13 @@ html:not(.motion) .w-shoe,html:not(.motion) .j-tag,html:not(.motion) .j-main{dis
 .motion .logo:hover circle{animation:launch .7s cubic-bezier(.5,0,.1,1)}.motion .logo .mark circle{animation:launch 1s .2s cubic-bezier(.5,0,.1,1) backwards}@keyframes launch{from{transform:translateX(64px)}}
 .nav nav{display:none;gap:4px}.nav nav a{padding:8px 14px;border-radius:99px;font-size:17px}.nav nav a:hover{background:var(--panel)}.nav nav a[aria-current]{background:var(--paper2);color:var(--bg);font-weight:700}
 .to-menu{padding:8px 14px;border:2px solid #fff3;border-radius:99px;font-size:16px;font-weight:700}
-.prog{position:absolute;inset:auto 0 -3px;height:3px;background:var(--v);transform:scaleX(0);transform-origin:100% 50%}
 @media(min-width:960px){.nav nav{display:flex}.to-menu{display:none}}
 .wa{display:inline-grid;place-items:center;min-height:56px;padding:8px 28px;border-radius:99px;background:var(--v);color:#fff;font-weight:700;text-align:center;text-decoration:none;transition:background .15s}
 .wa:hover{background:#7436ea}.wa.small{min-height:44px;padding:4px 20px;font-size:16px}.wa.huge{min-height:72px;padding:10px 40px;font-size:clamp(20px,1.8vw,26px)}
 .wa.empty,.blank{background:none;color:var(--lilac);border:2px dashed var(--v2)}
 
-.streaks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.streaks i{position:absolute;top:var(--y);left:0;width:var(--w);height:8px;border-radius:9px;background:linear-gradient(90deg,#8b4dff,#8b4dff00);opacity:.34;transform:translateX(calc(100vw - var(--w)*.4))}
-.streaks i::before{content:"";position:absolute;left:-13px;top:-9px;width:26px;height:26px;border-radius:50%;background:#8b4dff}
-.streaks i:nth-child(even){opacity:.16}
-.motion .streaks i{animation:fly var(--s) var(--d) linear infinite}@keyframes fly{from{transform:translateX(104vw)}to{transform:translateX(calc(-1*var(--w) - 4vw))}}
-
 .hero{position:relative;display:grid;gap:22px;align-items:end;padding:calc(68px + clamp(56px,11svh,130px)) var(--pad) clamp(34px,5svh,56px);color:var(--paper2);background:var(--bg)}
-.hero>*:not(.streaks),.phead>*:not(.streaks){position:relative;z-index:1}
+.hero>*,.phead>*{position:relative;z-index:1}
 h1{font-size:clamp(50px,8.6vw,136px);line-height:1.24}
 .hero p,.phead p{font-size:clamp(18px,1.5vw,23px);max-width:29em;color:#d9d3e6}
 @media(min-width:860px){.hero{grid-template-columns:1.5fr 1fr}}

@@ -26,7 +26,7 @@ $$('.menu').forEach((m) => {
 /* شات التواصل: الزائر بيختار، والرسالة بتتكتب لوحدها، وهو اللي بيبعتها من واتساب عنده */
 $$('.dm').forEach((d) => {
   const log = $('.log', d), box = $('.dm-in span', d), go = $('.wa', d), pickd = {}; let run = 0;
-  const ASK = [['ما نوع نشاطك؟', 'kind', [['مطعم', 'لمطعم'], ['مقهى', 'لمقهى'], ['حلويات', 'لمحل حلويات'], ['متجر', 'لمتجر'], ['عقارات', 'لوحدة عقارية']]], ['وما الذي تحتاجه؟', 'what', () => pickd.kind === 'لوحدة عقارية' ? [['وحدة واحدة', 'فيديو إعلاني'], ['باقة 5 وحدات', 'باقة فيديوهات لـ5 وحدات عقارية'], ['استفسار فقط', '']] : [['فيديو واحد', 'فيديو إعلاني'], ['باقة 3 فيديوهات', 'باقة 3 فيديوهات'], ['استفسار فقط', '']]]];
+  const ASK = [['ما نوع نشاطك؟', 'kind', [['مطعم', 'لمطعم'], ['مقهى', 'لمقهى'], ['حلويات', 'لمحل حلويات'], ['متجر', 'لمتجر'], ['عقارات', 'لوحدة عقارية']]], [d.dataset.kind ? 'ما الذي تحتاجه؟' : 'وما الذي تحتاجه؟', 'what', () => pickd.kind === 'لوحدة عقارية' ? [['وحدة واحدة', 'فيديو إعلاني'], ['باقة 5 وحدات', 'باقة فيديوهات لـ5 وحدات عقارية'], ['استفسار فقط', '']] : [['فيديو واحد', 'فيديو إعلاني'], ['باقة 3 فيديوهات', 'باقة 3 فيديوهات'], ['استفسار فقط', '']]]];
   const add = (cls, html) => { log.insertAdjacentHTML('beforeend', `<div class="bub pop ${cls}">${html}</div>`); log.scrollTop = log.scrollHeight; return log.lastElementChild; };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const write = async (text) => { const me = ++run; say(go, text); for (let i = 1; i <= text.length && me === run; i++) { box.textContent = text.slice(0, i); await wait(16); } if (me === run) d.classList.add('ready'); };
@@ -37,8 +37,9 @@ $$('.dm').forEach((d) => {
     row.innerHTML = (typeof opts === 'function' ? opts() : opts).map(([t, v]) => `<button type="button" value="${v}">${t}</button>`).join(''); log.scrollTop = log.scrollHeight;
     row.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; pickd[key] = b.value; row.remove(); add('mine', b.textContent); step(n + 1); });
   };
-  $('.again', d).addEventListener('click', () => { run++; d.classList.remove('ready'); log.innerHTML = ''; box.textContent = go.dataset.text; say(go, go.dataset.text); add('', 'أهلاً بك'); step(0); });
-  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); add('', 'أهلاً بك'); step(0); } }, {threshold: .3}).observe(d);
+  const hello = () => { add('', 'أهلاً بك'); if (d.dataset.kind) pickd.kind = d.dataset.kind; step(d.dataset.kind ? 1 : 0); }; // صفحة القسم عارفة النشاط، فبتسأل سؤال واحد
+  $('.again', d).addEventListener('click', () => { run++; d.classList.remove('ready'); log.innerHTML = ''; box.textContent = go.dataset.text; say(go, go.dataset.text); hello(); });
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); hello(); } }, {threshold: .3}).observe(d);
 });
 const days = Math.ceil((new Date(S.ramadan + 'T00:00') - Date.now()) / 864e5);
 if (days > 0) { $('.count b').textContent = days; $('.count').hidden = false; }
@@ -314,8 +315,8 @@ const ball = $$('.run').map((run) => {
 })[0];
 
 /* كرة الاسم لعبة: تتمسك وتترمي وتتزق بالماوس، وتخبط في حدود الشاشة، وبعد ما تسيبها ترجع مكان الـo والخطوط وراها عكس اتجاهها */
-$$('.pill .o').forEach((hole) => {
-  const pill = hole.parentElement, im = $('img', hole), REST = 3000, BIG = 46;
+$$('.pill .o,.shape .o').forEach((hole) => {
+  const pill = hole.parentElement, im = $('img', hole), REST = 3000, BIG = 46, goal = () => clamp(hole.offsetWidth * .8, BIG, 84);
   const toy = document.createElement('div'); toy.className = 'toy'; toy.setAttribute('aria-hidden', 'true'); toy.innerHTML = '<b><i></i><i></i><i></i></b><img src="i/dot.webp" alt="" draggable="false">'; document.body.append(toy);
   const ball = $('img', toy), lines = $('b', toy); let on = false, x, y, vx = 0, vy = 0, size, hold = null, touched = 0, home = false, sq = 0, sa = 0, t0, sy, lineK = 0, px, py, pt = 0;
   const spot = () => { const r = hole.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width]; };
@@ -324,14 +325,14 @@ $$('.pill .o').forEach((hole) => {
   function tick(t) {
     const dt = Math.min(.032, (t - t0) / 1000); t0 = t; const r = size / 2, top = $('.nav').offsetHeight + r, W = document.documentElement.clientWidth, H = innerHeight;
     vy -= hold ? 0 : clamp(scrollY - sy, -60, 60) * 9; sy = scrollY;
-    if (hold) { size += (BIG - size) * .2; x += (hold.x - x) * .5; y += (hold.y - y) * .5; touched = t; }
+    if (hold) { size += (goal() - size) * .2; x += (hold.x - x) * .5; y += (hold.y - y) * .5; touched = t; }
     else if (home || t - touched > REST) {
       home = true; const [hx, hy, hw] = spot(), dx = hx - x, dy = hy - y, d = Math.hypot(dx, dy), sp = Math.min(1500, 260 + d * 4.2), k = 1 - Math.exp(-dt * 9);
       vx += (dx / (d || 1) * sp - vx) * k; vy += (dy / (d || 1) * sp - vy) * k; if (d < 90) size += (hw - size) * .25;
       if (d < Math.max(7, Math.hypot(vx, vy) * dt)) { on = false; toy.classList.remove('on'); pill.classList.remove('out'); pill.classList.add('got'); setTimeout(() => pill.classList.remove('got'), 500); return; }
       x += vx * dt; y += vy * dt;
     } else {
-      size += (BIG - size) * .12; vy += 2300 * dt; vx *= 1 - .5 * dt; x += vx * dt; y += vy * dt;
+      size += (goal() - size) * .12; vy += 2300 * dt; vx *= 1 - .5 * dt; x += vx * dt; y += vy * dt;
       if (x < r || x > W - r) { bump(vx, 0); x = clamp(x, r, W - r); vx *= -.78; }
       if (y > H - r) { bump(vy, 90); y = H - r; vy *= Math.abs(vy) > 120 ? -.74 : 0; vx *= .97; } else if (y < top && vy < 0) { bump(vy, 90); y = top; vy *= -.7; }
     }
@@ -358,7 +359,7 @@ $$('.pill .o').forEach((hole) => {
   };
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
 });
-let y = scrollY; const prog = $('.prog');
+let y = scrollY;
 const near = (o, vh) => o.top < y + vh * 1.2 && o.top + o.h > y - vh * .2;
 function frame() {
   const vh = innerHeight; y = scrollY;
@@ -371,7 +372,6 @@ function frame() {
   for (const o of rows) if (near(o, vh)) { const half = o.e.scrollWidth / 2; o.e.style.transform = `translateX(${(o.d > 0 ? 0 : half * .55) + o.d * half * .55 * ph(y, o.top - vh, o.top + o.h)}px)`; }
   if (near(rentBox, vh)) { const p = ph(y, rentBox.top - vh * .7, rentBox.top + rentBox.h * .45); lamps().forEach((l) => l.classList.toggle('on', +l.dataset.r < p)); }
   if (ball) ball.to(y, document.documentElement.scrollHeight - vh);
-  prog.style.transform = `scaleX(${ph(y, 0, document.documentElement.scrollHeight - vh)})`;
   requestAnimationFrame(frame);
 }
 if (motion) { measure(); new ResizeObserver(measure).observe(document.body); addEventListener('load', measure); document.fonts.ready.then(measure); requestAnimationFrame(frame); }
