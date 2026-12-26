@@ -404,3 +404,15 @@ details{border-bottom:2px solid #0d0b1226}summary{font-weight:700;font-size:clam
 @media(max-width:959px){.nav{gap:10px}.logo{font-size:19px;gap:9px}.mark{width:38px}.nav .wa.small{padding:4px 14px;font-size:15px}}
 .works small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.works a::after{inset:35% 0 0;background:linear-gradient(#0d0b1200,#0d0b12e6 62%,#0d0b12)}
 html:not(.motion) .mk-photo,html:not(.motion) .tag{display:none}
+
+/* المشغّل: الأدوات بتظهر والفيديو واقف بس */
+.pl video{cursor:pointer}.pl video:focus{outline:none}
+.bar-pl{position:absolute;z-index:3;inset:auto 14px 14px;display:flex;align-items:center;gap:6px 8px;direction:ltr;background:#17111f;color:#f8efe0;border-radius:22px;padding:8px 12px;opacity:0;visibility:hidden;translate:0 10px;transition:opacity .18s,translate .18s,visibility 0s .18s}
+.held .bar-pl{opacity:1;visibility:visible;translate:0 0;transition-delay:0s}
+.bar-pl button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;padding:10px;transition:background .15s,color .15s}.bar-pl button:hover{background:#ffc533;color:#17111f}.bar-pl [data-do=play]{background:#ffc533;color:#17111f}.bar-pl [data-do=play]:hover{background:#f8efe0}
+.bar-pl svg{width:24px;height:24px;fill:currentColor}.bar-pl [data-do=mute] path{stroke:currentColor;stroke-width:2;fill:none;stroke-linejoin:round}.bar-pl .o{fill:none;stroke:currentColor;stroke-width:2.4}.mute .bar-pl [data-do=mute]{background:#ff5b3d;color:#17111f}
+.bar-pl input{flex:1;min-width:0;height:30px;margin:0;-webkit-appearance:none;appearance:none;background:linear-gradient(90deg,#ffc533 var(--p,0%),#ffffff40 0) center/100% 6px no-repeat;border-radius:9px;cursor:pointer}
+.bar-pl input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#8b4dff;border:3px solid #f8efe0}.bar-pl input::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#8b4dff;border:3px solid #f8efe0}
+.bar-pl output{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.phone .bar-pl{flex-wrap:wrap;justify-content:space-between;inset:auto 8px 8px;padding:8px 10px}.phone .bar-pl input{order:-1;flex:1 0 100%}
+.pl:fullscreen{width:100%;height:100%;border:0;border-radius:0;rotate:none;background:#000}.pl:fullscreen video{object-fit:contain;border-radius:0}.pl:fullscreen .bar-pl{inset-inline:max(14px,calc(50% - 420px))}
