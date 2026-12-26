@@ -97,7 +97,7 @@ function player(box, v) {
   const show = () => { const d = v.duration || 0; if (d) seek.value = v.currentTime / d * 1000; seek.style.setProperty('--p', seek.value / 10 + '%'); out.textContent = `${mmss(v.currentTime)} / ${mmss(d)}`; };
   v.addEventListener('click', toggle); v.addEventListener('pause', () => { show(); box.classList.add('held'); }); v.addEventListener('play', () => box.classList.remove('held')); v.addEventListener('seeked', show); v.addEventListener('loadedmetadata', show);
   v.addEventListener('volumechange', () => box.classList.toggle('mute', v.muted));
-  seek.addEventListener('input', () => { if (v.duration) { v.currentTime = seek.value / 1000 * v.duration; seek.style.setProperty('--p', seek.value / 10 + '%'); } });
+  seek.addEventListener('input', () => { if (v.duration) { v.currentTime = seek.value / 1000 * v.duration; show(); } });
   bar.addEventListener('click', (e) => {
     const n = e.target.closest('button')?.dataset.do;
     if (n === 'play') { toggle(); v.focus(); } else if (n === 'mute') v.muted = !v.muted;

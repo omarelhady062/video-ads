@@ -416,3 +416,4 @@ html:not(.motion) .mk-photo,html:not(.motion) .tag{display:none}
 .bar-pl output{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .phone .bar-pl{flex-wrap:wrap;justify-content:space-between;inset:auto 8px 8px;padding:8px 10px}.phone .bar-pl input{order:-1;flex:1 0 100%}
 .pl:fullscreen{width:100%;height:100%;border:0;border-radius:0;rotate:none;background:#000}.pl:fullscreen video{object-fit:contain;border-radius:0}.pl:fullscreen .bar-pl{inset-inline:max(14px,calc(50% - 420px))}
+@media(max-width:859px){.pl:not(:fullscreen) .bar-pl{flex-wrap:wrap;justify-content:space-between}.pl:not(:fullscreen) .bar-pl input{order:-1;flex:1 0 100%;height:36px}}
